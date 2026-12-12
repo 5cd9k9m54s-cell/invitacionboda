@@ -5,68 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Elena & Raúl · 4 de septiembre de 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --paper:#fbf6f1;
-  --ink:#2d2428;
-  --rose:#a2495c;
-  --sage:#7f9580;
-  --gold:#b8893a;
-  --line:#e0d4c1;
-  --oro:linear-gradient(110deg,#a97b2d,#f3dc8e 38%,#b8893a 55%,#f0d27c 80%,#a97b2d)
+  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper:#faf7f2;
+  --ivory:#f3ede3;
+  --ink:#2e2624;
+  --rose:#9d4759;
+  --sage:#7b917c;
+  --gold:#c59b43;
+  --gold-deep:#8e6722;
+  --line:#e2d5c1;
+  --oro:linear-gradient(115deg,#9f7225,#f5df97 38%,#c59b43 56%,#f2d582 82%,#9f7225)
 }
 *{box-sizing:border-box}
 html,body{min-height:100%;margin:0}
 body{
-  /* Fondo editorial claro tipo papel de algodón y luz cálida, sin fondo rosa */
-  background:
-    radial-gradient(circle at 50% 0%, #ffffff 0%, #f5efe7 55%, #ebe1d3 100%);
+  background:radial-gradient(circle at 50% 0%, #ffffff 0%, #f7f2ea 58%, #ece2d3 100%);
   color:var(--ink);
   font-family:Jost,system-ui,sans-serif;
   font-weight:300;
-  padding:env(safe-area-inset-top) 10px calc(env(safe-area-inset-bottom) + 48px);
+  padding:env(safe-area-inset-top) 12px calc(env(safe-area-inset-bottom) + 52px);
   overflow-x:hidden;
 }
-
-.petalos{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.petalos span{
-  position:absolute;
-  top:-30px;
-  width:11px;
-  height:15px;
-  background:#d2b48c;
-  opacity:.42;
-  border-radius:150% 0 150% 0;
-  animation:cae linear infinite;
-}
-@keyframes cae{
-  0%{transform:translate(0,0) rotate(0deg)}
-  50%{transform:translate(calc(var(--dx)*.55),55dvh) rotate(260deg)}
-  100%{transform:translate(var(--dx),110dvh) rotate(540deg)}
-}
-
 .audio-btn{
-  position:fixed;
-  top:max(14px, env(safe-area-inset-top));
-  right:max(14px, env(safe-area-inset-right));
-  z-index:50;
-  width:44px;
-  height:44px;
-  border-radius:50%;
-  border:1px solid rgba(184,137,58,.6);
-  background:rgba(255,253,250,.92);
-  backdrop-filter:blur(8px);
-  color:#7a3445;
-  display:grid;
-  place-items:center;
-  cursor:pointer;
-  box-shadow:0 8px 20px rgba(45,36,40,.14);
-  transition:transform .25s ease, opacity .5s ease, background-color .25s ease;
+  position:fixed;top:max(14px, env(safe-area-inset-top));right:max(14px, env(safe-area-inset-right));
+  z-index:50;width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(197,155,67,.65);background:rgba(255,253,249,.92);
+  backdrop-filter:blur(8px);color:#7a3445;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 8px 20px rgba(46,38,36,.14);transition:transform .25s ease, opacity .45s ease;
 }
-.audio-btn:hover{background:#fff}
-.audio-btn:active{transform:scale(.92)}
 .audio-btn.oculto-audio{opacity:0;pointer-events:none;transform:translateY(-8px)}
 .bars{display:flex;align-items:flex-end;gap:2.5px;height:15px}
 .bars i{display:block;width:2.5px;height:5px;background:currentColor;border-radius:2px;transition:height .2s}
@@ -76,638 +45,396 @@ body{
 .audio-btn.playing .bars i:nth-child(4){animation-delay:.15s}
 @keyframes eq{0%{height:4px}100%{height:15px}}
 
-/* Folio plegado en 3 por arriba y por abajo, más grande y sin fondo rosa */
-.trifold-overlay{
-  position:fixed;
-  inset:0;
-  z-index:35;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:22px;
-  padding:16px;
-  background:radial-gradient(circle at 50% 20%,#ffffff 0%,#f4eee6 60%,#e8ddd0 100%);
-  perspective:1600px;
-  transition:opacity .75s ease;
+.sobre-lacre{
+  position:fixed;inset:0;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:18px;padding:16px;background:radial-gradient(circle at 50% 25%,#ffffff 0%,#f5efe6 62%,#e8decb 100%);
+  perspective:1500px;transition:opacity .75s ease;
 }
-.trifold-overlay.fuera{opacity:0;pointer-events:none}
+.sobre-lacre.fuera{opacity:0;pointer-events:none}
+.sobre-card{
+  position:relative;width:min(94vw,430px);height:min(76dvh,600px);border-radius:14px;overflow:hidden;
+  background:radial-gradient(circle at 20% 15%, rgba(197,155,67,.12), transparent 45%),
+             radial-gradient(circle at 85% 85%, rgba(197,155,67,.12), transparent 45%),
+             var(--paper) var(--grano);
+  border:1px solid rgba(197,155,67,.45);box-shadow:0 22px 48px rgba(46,38,36,.16);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:24px 18px;cursor:pointer;
+}
+.filigrana{position:absolute;inset:0;width:100%;height:100%;color:var(--gold);opacity:.15;pointer-events:none}
+.sobre-top-badge{
+  position:relative;z-index:2;font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.22em;
+  text-transform:uppercase;color:#7a6855;background:rgba(255,255,255,.75);
+  border:1px solid rgba(197,155,67,.35);padding:5px 14px;border-radius:999px;
+}
+.solapa-izq,.solapa-der{
+  position:absolute;top:0;bottom:0;width:56%;z-index:3;
+  background:linear-gradient(180deg,#fcfaf5,#f2eadc);border-top:1px solid rgba(197,155,67,.4);
+  box-shadow:0 8px 24px rgba(46,38,36,.12);transition:transform 1.1s cubic-bezier(.22,1,.36,1);pointer-events:none;
+}
+.solapa-izq{left:0;clip-path:polygon(0 0, 100% 50%, 0 100%);transform-origin:left center}
+.solapa-der{right:0;clip-path:polygon(100% 0, 0 50%, 100% 100%);transform-origin:right center}
+.sobre-lacre.abriendo .solapa-izq{transform:rotateY(-115deg) translateX(-12%)}
+.sobre-lacre.abriendo .solapa-der{transform:rotateY(115deg) translateX(12%)}
+.lacre-btn{
+  position:relative;z-index:6;width:92px;height:92px;border-radius:50%;
+  border:2px solid rgba(255,244,204,.75);
+  background:radial-gradient(circle at 30% 25%, #f7e49c 0%, #cfa13e 45%, #8f641c 85%, #6d4a10 100%);
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.65), inset 0 -4px 8px rgba(55,32,4,.55), 0 12px 26px rgba(70,45,10,.34);
+  display:grid;place-items:center;cursor:pointer;transition:transform .5s cubic-bezier(.22,1,.36,1), opacity .45s ease;
+}
+.lacre-btn::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed rgba(255,246,214,.68)}
+.lacre-btn span{font-family:"Italianno",cursive;font-size:38px;color:#fff8dc;text-shadow:0 1px 2px rgba(55,30,5,.65);line-height:1}
+.sobre-lacre.abriendo .lacre-btn{transform:scale(1.22) rotate(14deg);opacity:0;pointer-events:none}
+.sobre-footer-note{position:relative;z-index:2;text-align:center;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#7a6855}
+.sobre-hint{font-size:13.5px;color:#5b4b45;text-align:center;transition:opacity .35s ease}
+.sobre-lacre.abriendo .sobre-hint{opacity:0}
 
-.trifold-wrap{
-  position:relative;
-  width:min(94vw,430px);
-  height:min(76dvh,580px);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  transform-style:preserve-3d;
-  animation:flotaFolio 4.8s ease-in-out infinite;
+.inv-main{
+  position:relative;z-index:2;width:min(96vw,480px);margin:0 auto;
+  opacity:0;transform:translateY(14px);transition:opacity .75s ease, transform .75s ease;pointer-events:none;
 }
-.trifold-overlay.abriendo .trifold-wrap{animation-play-state:paused}
-@keyframes flotaFolio{50%{transform:translateY(-6px)}}
+.inv-main.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.sheet{
+  position:relative;background:var(--paper) var(--grano);border:1px solid rgba(197,155,67,.42);
+  border-radius:16px;box-shadow:0 20px 46px rgba(46,38,36,.14);padding:28px 20px 36px;display:flex;flex-direction:column;gap:28px;
+}
+.sec{
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:13px;padding-bottom:24px;
+  border-bottom:1px solid rgba(197,155,67,.25);opacity:0;transform:translateY(14px);transition:opacity .65s ease, transform .65s ease;
+}
+.sec:last-child{border-bottom:0;padding-bottom:4px}
+.sec.show{opacity:1;transform:translateY(0)}
+.kicker{font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8a7560}
+h2,.script-title{font-family:"Italianno",cursive;font-weight:400;margin:0;line-height:1.08}
+.script-title{font-size:clamp(48px,14vw,64px);background:var(--oro);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:42px;color:#8c3b4e}
+.sub-serif{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;color:#5c4b47}
+p{margin:0;line-height:1.58;font-size:16px}
+.aviso{font-size:14px;color:#6c5c58}
 
-.trifold-panel{
-  width:100%;
-  background:var(--paper) var(--grano);
-  border:1px solid rgba(184,137,58,.55);
-  position:relative;
-  transform-style:preserve-3d;
-  box-shadow:0 16px 34px rgba(45,36,40,.16);
+.hero-frame{
+  position:relative;width:100%;aspect-ratio:3/4;border-radius:14px;overflow:hidden;
+  border:1.5px solid rgba(197,155,67,.55);box-shadow:0 14px 30px rgba(46,38,36,.18);cursor:zoom-in;
 }
+.hero-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.hero-overlay{
+  position:absolute;inset:auto 0 0 0;padding:36px 18px 20px;
+  background:linear-gradient(to top, rgba(28,20,22,.78) 0%, rgba(28,20,22,.32) 60%, transparent 100%);
+  color:#fffaf2;pointer-events:none;
+}
+.hero-overlay .fecha-hero{font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.2em;text-transform:uppercase;opacity:.95}
+.hero-overlay .cta-hero{margin-top:6px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px}
 
-.panel-top{
-  height:33.33%;
-  border-radius:12px 12px 0 0;
-  transform-origin:bottom center;
-  transition:transform 1.15s cubic-bezier(.35,.8,.25,1);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:flex-end;
-  padding:16px 20px 22px;
-  background:linear-gradient(to bottom,#f1e5d6,var(--paper)) var(--grano);
-  z-index:2;
+.pillars-box{
+  position:relative;width:100%;padding:16px 12px;border-radius:14px;
+  background:linear-gradient(180deg, #fffdf9, #f5eee2);border:1px solid rgba(197,155,67,.42);
+  display:flex;flex-direction:column;align-items:center;gap:12px;
 }
-.panel-top::after{
-  content:"";
-  position:absolute;
-  left:7%;
-  right:7%;
-  bottom:0;
-  height:1px;
-  background:linear-gradient(90deg,transparent,rgba(184,137,58,.75),transparent);
-}
+.pillars-row{width:100%;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px}
+.pillar-svg{width:44px;height:112px;color:var(--gold);margin:0 auto}
+.cuenta{display:flex;gap:8px;width:100%}
+.cuenta div{flex:1;border:1px solid rgba(197,155,67,.55);border-radius:10px;padding:8px 4px;background:#fff}
+.cuenta b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1.1;color:var(--rose);font-weight:600}
+.cuenta small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6c5c58}
 
-.panel-mid{
-  height:33.34%;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:16px 20px;
-  z-index:3;
-  background:var(--paper) var(--grano);
+.galeria-wrap{width:100%;display:flex;flex-direction:column;gap:10px}
+.carrusel-viewport{
+  position:relative;width:100%;aspect-ratio:4/5;border-radius:14px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;display:flex;
+  border:1.5px solid rgba(197,155,67,.55);box-shadow:0 12px 26px rgba(46,38,36,.16);
+  background:#ece4d7;scrollbar-width:none;-webkit-overflow-scrolling:touch;
 }
+.carrusel-viewport::-webkit-scrollbar{display:none}
+.slide-foto{position:relative;flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;cursor:zoom-in}
+.slide-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.slide-caption{
+  position:absolute;inset:auto 0 0 0;padding:28px 16px 14px;
+  background:linear-gradient(to top, rgba(28,20,22,.72) 0%, transparent 100%);
+  color:#fffaf2;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;text-align:center;pointer-events:none;
+}
+.carrusel-controles{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px}
+.flecha-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid rgba(197,155,67,.6);background:#fff;
+  color:#8c3b4e;font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 4px 12px rgba(46,38,36,.1);
+}
+.dots-row{display:flex;align-items:center;justify-content:center;gap:7px;flex:1}
+.dot-btn{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:rgba(197,155,67,.35);cursor:pointer;transition:width .25s ease, background-color .25s ease}
+.dot-btn.activa{width:22px;background:var(--rose)}
 
-.panel-bot{
-  height:33.33%;
-  border-radius:0 0 12px 12px;
-  transform-origin:top center;
-  transition:transform 1.15s cubic-bezier(.35,.8,.25,1) .14s;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:flex-start;
-  padding:22px 20px 16px;
-  background:linear-gradient(to top,#f1e5d6,var(--paper)) var(--grano);
-  z-index:2;
+.drape-card{
+  position:relative;width:100%;border-radius:14px;padding:20px 16px 22px;
+  background:linear-gradient(180deg, #fffdf9, #f6efe4);border:1px solid rgba(197,155,67,.42);
+  overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:12px;
 }
-.panel-bot::before{
-  content:"";
-  position:absolute;
-  left:7%;
-  right:7%;
-  top:0;
-  height:1px;
-  background:linear-gradient(90deg,transparent,rgba(184,137,58,.75),transparent);
-}
+.drape-svg{position:absolute;top:0;left:0;width:100%;height:120px;pointer-events:none;opacity:.85}
+.drape-content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lugar-foto{position:relative;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1.5px solid rgba(197,155,67,.55);cursor:zoom-in;box-shadow:0 10px 22px rgba(46,38,36,.15)}
+.lugar-foto img{width:100%;height:100%;object-fit:cover;display:block}
 
-.trifold-overlay:not(.abriendo) .panel-top{
-  transform:rotateX(158deg);
-  box-shadow:0 -10px 24px rgba(45,36,40,.14);
-}
-.trifold-overlay:not(.abriendo) .panel-bot{
-  transform:rotateX(-158deg);
-  box-shadow:0 14px 28px rgba(45,36,40,.16);
-}
-.trifold-overlay.abriendo .panel-top{transform:rotateX(0deg)}
-.trifold-overlay.abriendo .panel-bot{transform:rotateX(0deg)}
+.timeline-list{width:100%;position:relative;display:flex;flex-direction:column;gap:14px;padding-left:24px;text-align:left}
+.timeline-list::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:rgba(197,155,67,.65)}
+.t-item{position:relative;padding:10px 14px;border-radius:10px;background:#fff;border:1px solid rgba(197,155,67,.32)}
+.t-item::before{content:"";position:absolute;left:-21px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 3px rgba(157,71,89,.18)}
+.t-hora{font-family:"Cormorant Garamond",serif;font-size:15px;font-weight:600;color:#8c3b4e;letter-spacing:.06em}
+.t-titulo{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:23px;color:var(--ink);line-height:1.15}
+.t-desc{font-size:13.5px;color:#6c5c58;margin-top:2px}
 
-.sello-centro{
-  position:absolute;
-  left:50%;
-  top:50%;
-  z-index:10;
-  width:72px;
-  height:72px;
-  margin:-36px 0 0 -36px;
-  border-radius:50% 46% 52% 48%/48% 52% 46% 50%;
-  background:radial-gradient(circle at 35% 30%,#d98c9b,#a64f63 55%,#7e3447);
-  box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -3px 6px rgba(60,10,25,.5),0 8px 18px rgba(0,0,0,.32);
-  display:grid;
-  place-items:center;
-  cursor:pointer;
-  border:0;
-  transition:transform .45s ease, opacity .45s ease;
+.ornate-box{
+  width:100%;border-radius:14px;padding:18px 16px 20px;background:#fff;
+  border:2px solid rgba(197,155,67,.55);box-shadow:inset 0 0 0 4px #faf7f2, inset 0 0 0 5px rgba(197,155,67,.32);
+  display:flex;flex-direction:column;align-items:center;gap:12px;
 }
-.sello-centro::before{
-  content:"";
-  position:absolute;
-  inset:6px;
-  border-radius:inherit;
-  border:1.5px solid rgba(255,230,210,.52);
-}
-.sello-centro span{
-  font-family:"Italianno",cursive;
-  font-size:29px;
-  color:#f8dcc4;
-  text-shadow:0 1px 0 rgba(0,0,0,.4),0 -1px 0 rgba(255,255,255,.25);
-}
-.trifold-overlay.abriendo .sello-centro{
-  transform:scale(1.2) rotate(12deg);
-  opacity:0;
-  pointer-events:none;
-}
-
-.trifold-title{font-family:"Italianno",cursive;font-size:38px;color:#8a3a4d;line-height:1}
-.trifold-names{font-family:"Italianno",cursive;font-size:52px;line-height:1.05;color:#7e3447}
-.trifold-date{font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:.15em;color:#4a2530;margin-top:4px}
-.trifold-hint{font-size:14px;color:#4a2530;opacity:.9;text-align:center;transition:opacity .35s}
-.trifold-overlay.abriendo .trifold-hint{opacity:0}
-
-/* Pergamino grande desenrollándose hacia abajo */
-.scroll-stage{
-  position:relative;
-  z-index:2;
-  width:min(97vw,540px);
-  margin:10px auto 0;
-  opacity:0;
-  transform:translateY(14px);
-  transition:opacity .7s ease, transform .7s ease;
-  pointer-events:none;
-}
-.scroll-stage.visible{
-  opacity:1;
-  transform:translateY(0);
-  pointer-events:auto;
-}
-
-.rodillo{
-  position:relative;
-  width:103%;
-  left:-1.5%;
-  height:24px;
-  border-radius:999px;
-  background:linear-gradient(90deg,#8b5a1e 0%,#e9c97b 18%,#b8893a 45%,#f4e0a3 72%,#8b5a1e 100%);
-  box-shadow:0 8px 18px rgba(45,36,40,.22),inset 0 2px 3px rgba(255,255,255,.65);
-  z-index:4;
-}
-.rodillo::before,.rodillo::after{
-  content:"";
-  position:absolute;
-  top:50%;
-  width:13px;
-  height:30px;
-  margin-top:-15px;
-  border-radius:4px;
-  background:linear-gradient(180deg,#f3dc8e,#9e6d24);
-  box-shadow:0 3px 8px rgba(0,0,0,.28);
-}
-.rodillo::before{left:-6px}
-.rodillo::after{right:-6px}
-
-.pergamino-clip{
-  overflow:hidden;
-  max-height:0;
-  transition:max-height 1.8s cubic-bezier(.22,1,.36,1);
-  transform-origin:top center;
-}
-.scroll-stage.unrolling .pergamino-clip{
-  max-height:6500px;
-}
-
-.pergamino-sheet{
-  position:relative;
-  background:var(--paper) var(--grano);
-  border-left:1px solid rgba(184,137,58,.48);
-  border-right:1px solid rgba(184,137,58,.48);
-  box-shadow:0 24px 54px rgba(45,36,40,.18),inset 0 12px 20px -12px rgba(45,36,40,.16),inset 0 -12px 20px -12px rgba(45,36,40,.16);
-  padding:32px 22px 42px;
-  display:flex;
-  flex-direction:column;
-  gap:34px;
-}
-.pergamino-sheet::before{
-  content:"";
-  position:absolute;
-  inset:10px;
-  border:1px solid rgba(184,137,58,.38);
-  pointer-events:none;
-}
-
-.bloque{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  text-align:center;
-  gap:14px;
-  padding-bottom:28px;
-  border-bottom:1px solid rgba(184,137,58,.28);
-  opacity:0;
-  transform:translateY(16px);
-  transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
-}
-.bloque:last-child{border-bottom:0;padding-bottom:8px}
-.bloque.reveal{opacity:1;transform:translateY(0)}
-
-h2,.nombre{font-family:"Italianno",cursive;font-weight:400;margin:0;color:var(--rose);line-height:1.1}
-h2{font-size:44px;color:#8a3a4d}
-.nombre{
-  font-size:clamp(52px,14.5vw,68px);
-  background:var(--oro);
-  background-size:250% 100%;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  animation:brilla 6s linear infinite;
-}
-@keyframes brilla{to{background-position:-250% 0}}
-.nombres{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
-.rings{width:84px;height:56px;filter:drop-shadow(0 2px 2px rgba(80,50,10,.3))}
-.fecha{font-family:"Cormorant Garamond",serif;font-size:25px;letter-spacing:.05em;color:#4a2530}
-p{margin:0;line-height:1.6;font-size:17px}
-.aviso{font-size:14.5px;color:#6b5d60;text-align:center}
-
-.sep{display:flex;align-items:center;gap:10px;width:72%;color:var(--gold)}
-.sep::before,.sep::after{content:"";flex:1;height:1px;background:currentColor;opacity:.55}
-.sep svg{width:28px;height:28px}
-
-/* Fotos grandes + zoom al pinchar */
-.arco{
-  margin:0;
-  width:90%;
-  aspect-ratio:3/4;
-  border-radius:999px 999px 8px 8px;
-  border:2px solid var(--gold);
-  padding:7px;
-  background:#fff;
-  box-shadow:0 12px 26px rgba(45,36,40,.18);
-  cursor:zoom-in;
-  transition:transform .25s ease, box-shadow .25s ease;
-}
-.arco:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(45,36,40,.24)}
-.arco.ancho{width:100%;aspect-ratio:16/11;border-radius:130px 130px 8px 8px}
-.arco>div,.pola>div{width:100%;height:100%;overflow:hidden;border-radius:inherit;position:relative;background:#e9e1d1}
-.arco img,.pola img{width:100%;height:100%;object-fit:cover;display:block}
-.arco img{object-position:50% 25%}
-.vacio img{display:none}
-.vacio::after{content:"Tu foto aquí";position:absolute;inset:0;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--sage)}
-
-.par{display:flex;gap:14px;width:100%;justify-content:center}
-.pola{
-  width:48%;
-  aspect-ratio:3/4;
-  background:#fff;
-  padding:7px 7px 24px;
-  box-shadow:0 10px 22px rgba(45,36,40,.18);
-  position:relative;
-  margin:0;
-  cursor:zoom-in;
-  transition:transform .28s ease, box-shadow .28s ease;
-}
-.pola:first-child{transform:rotate(-3deg)}
-.pola:last-child{transform:rotate(2.8deg);margin-top:14px}
-.pola:hover{box-shadow:0 16px 30px rgba(45,36,40,.26)}
-.pola::before{content:"";position:absolute;top:-9px;left:50%;width:48px;height:16px;margin-left:-24px;background:rgba(184,137,58,.35);transform:rotate(-2deg)}
-
-.zoom-badge{
-  position:absolute;
-  right:10px;
-  bottom:10px;
-  width:32px;
-  height:32px;
-  border-radius:50%;
-  background:rgba(45,36,40,.68);
-  color:#fff;
-  display:grid;
-  place-items:center;
-  font-size:15px;
-  backdrop-filter:blur(4px);
-  pointer-events:none;
-}
-
-/* Lightbox zoom al pinchar foto */
-.lightbox{
-  position:fixed;
-  inset:0;
-  z-index:80;
-  background:rgba(20,16,18,.9);
-  backdrop-filter:blur(6px);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:16px;
-  padding:20px;
-  animation:fadeIn .25s ease;
-}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.lightbox-box{
-  position:relative;
-  max-width:min(94vw,680px);
-  max-height:78dvh;
-  border-radius:12px;
-  overflow:hidden;
-  box-shadow:0 24px 60px rgba(0,0,0,.55);
-  background:#1c1618;
-}
-.lightbox-box img{
-  display:block;
-  max-width:100%;
-  max-height:78dvh;
-  width:auto;
-  height:auto;
-  object-fit:contain;
-  transition:transform .3s ease;
-  cursor:zoom-in;
-}
-.lightbox-box img.zoomed{
-  transform:scale(1.55);
-  cursor:zoom-out;
-}
-.lightbox-cap{
-  color:#f7efe6;
-  font-family:"Cormorant Garamond",serif;
-  font-size:20px;
-  letter-spacing:.03em;
-  text-align:center;
-}
-.lightbox-close{
-  position:fixed;
-  top:max(14px, env(safe-area-inset-top));
-  right:max(14px, env(safe-area-inset-right));
-  width:44px;
-  height:44px;
-  border-radius:50%;
-  border:1px solid rgba(255,255,255,.35);
-  background:rgba(255,255,255,.14);
-  color:#fff;
-  font-size:22px;
-  cursor:pointer;
-  display:grid;
-  place-items:center;
-}
-
-.cuenta{display:flex;gap:10px;width:100%}
-.cuenta div{flex:1;border:1px solid var(--gold);border-radius:12px;padding:8px 0;background:rgba(255,255,255,.72)}
-.cuenta b{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.15;color:var(--rose);font-weight:600}
-.cuenta small{font-size:12px;color:#6b5d60}
-
-.cal{width:100%;padding:8px 6px 10px;border-top:1px solid rgba(184,137,58,.55);border-bottom:1px solid rgba(184,137,58,.55);display:grid;grid-template-columns:repeat(7,1fr);row-gap:3px;text-align:center}
-.cal .mes{grid-column:1/-1;font-family:Italianno,cursive;font-size:30px;line-height:1.15;color:#8a3a4d}
-.cal .d{font:500 10px Jost,sans-serif;letter-spacing:.1em;color:#8a7a7d;padding:2px 0 4px}
-.cal .n{position:relative;height:24px;font-family:"Cormorant Garamond",serif;font-size:16px;line-height:24px;color:var(--ink)}
-.cal .hoy svg{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;fill:var(--rose);filter:drop-shadow(0 1px 2px rgba(156,66,86,.45));animation:latido 2.6s ease-in-out infinite}
-.cal .hoy b{position:relative;color:#fff;font-weight:600;font-size:13.5px}
-@keyframes latido{50%{transform:scale(1.1)}}
-
-.dia{position:relative;width:100%;margin-top:4px}
-.dia::before{content:"";position:absolute;left:50%;top:16px;bottom:16px;width:1px;background:var(--gold);opacity:.75}
-.hito{position:relative;display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;margin-top:-18px}
-.hito:first-child{margin-top:0}
-.hito .nodo{grid-column:2;grid-row:1;width:24px;height:24px;color:var(--rose);background:var(--paper);border-radius:50%}
-.hito .txt{grid-row:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
-.hito:nth-child(odd) .txt{grid-column:1}
-.hito:nth-child(even) .txt{grid-column:3}
-.ico{width:40px;height:40px;color:#7a3445}
-.hito b,.codigo b{font:500 12px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#4a2530}
-.hito i{font-family:"Cormorant Garamond",serif;font-style:normal;font-size:23px;color:var(--rose)}
-
-.codigo{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
-.codigo>div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.65)}
-.codigo span{font-size:15px;line-height:1.35}
+.chande-svg{width:84px;height:52px;color:var(--gold)}
+.codigo{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.codigo>div{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 8px;border:1px solid rgba(197,155,67,.38);border-radius:10px;background:#faf7f2}
+.codigo b{font:500 11.5px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#4a2530}
+.codigo span{font-size:14px;line-height:1.35}
 
 .btn{
-  font:500 15.5px Jost,sans-serif;
-  border:0;
-  border-radius:999px;
-  padding:13px 28px;
-  background:var(--rose);
-  color:#fff;
-  cursor:pointer;
-  text-decoration:none;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  box-shadow:0 6px 16px rgba(156,66,86,.28);
-  transition:transform .2s ease,opacity .2s ease;
+  font:500 15px Jost,sans-serif;border:0;border-radius:999px;padding:12px 26px;background:var(--rose);
+  color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;box-shadow:0 6px 14px rgba(157,71,89,.26);
 }
-.btn:active{transform:scale(.97)}
 .btn.suave{background:transparent;color:var(--rose);border:1px solid var(--rose);box-shadow:none}
-.btn.oro{background:var(--oro);color:#2b1d07;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.btn.oro{background:var(--oro);color:#2b1d07;box-shadow:0 6px 16px rgba(142,103,34,.24)}
 
 form{width:100%;display:flex;flex-direction:column;gap:12px;text-align:left}
-label,.lab{font-size:13.5px;color:#5b4e50;display:flex;flex-direction:column;gap:5px}
+label,.lab{font-size:13px;color:#5b4e50;display:flex;flex-direction:column;gap:5px}
 input,textarea{font:400 16px Jost,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
-textarea{min-height:64px;resize:vertical}
+textarea{min-height:60px;resize:vertical}
 input.err{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.2)}
 .eleccion{display:flex;gap:10px;width:100%}
-.op{flex:1;font:500 15px Jost,sans-serif;padding:14px 8px;border-radius:12px;border:1px solid var(--rose);background:transparent;color:var(--rose);cursor:pointer;transition:.25s}
-.op.on{background:var(--rose);color:#fff;box-shadow:0 6px 14px rgba(156,66,86,.28)}
-.detalles{display:flex;flex-direction:column;gap:13px;width:100%;animation:sube .4s both}
+.op{flex:1;font:500 15px Jost,sans-serif;padding:13px 8px;border-radius:12px;border:1px solid var(--rose);background:#fff;color:var(--rose);cursor:pointer;transition:.25s}
+.op.on{background:var(--rose);color:#fff;box-shadow:0 6px 14px rgba(157,71,89,.28)}
+.detalles{display:flex;flex-direction:column;gap:12px;width:100%;animation:sube .4s both}
 .gracias{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:14px 0;animation:sube .45s both}
 @keyframes sube{from{opacity:0;transform:translateY(12px)}}
 .seg{display:flex;gap:8px}
-.seg button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--sage);background:none;color:#4d6150;font:400 14px Jost,sans-serif;cursor:pointer;transition:.25s}
+.seg button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--sage);background:#fff;color:#4d6150;font:400 14px Jost,sans-serif;cursor:pointer;transition:.25s}
 .seg button.on{background:var(--sage);color:#fff}
-.hotel{font-size:13px;line-height:1.4;color:#6b5d60}
+.hotel{font-size:12.5px;line-height:1.4;color:#6c5c58}
 .hotel a{color:var(--rose);text-decoration:underline}
 
+.vacio img{display:none}
+.vacio::after{content:"Tu foto aquí";position:absolute;inset:0;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--sage)}
+
+.lightbox{
+  position:fixed;inset:0;z-index:80;background:rgba(20,16,18,.92);backdrop-filter:blur(6px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;
+}
+.lightbox-box{max-width:min(94vw,680px);max-height:78dvh;border-radius:12px;overflow:hidden;background:#171314}
+.lightbox-box img{display:block;max-width:100%;max-height:78dvh;object-fit:contain;transition:transform .3s ease;cursor:zoom-in}
+.lightbox-box img.zoomed{transform:scale(1.55);cursor:zoom-out}
+.lightbox-cap{color:#f8f2e8;font-family:"Cormorant Garamond",serif;font-size:19px;text-align:center}
+.lightbox-close{
+  position:fixed;top:max(14px, env(safe-area-inset-top));right:max(14px, env(safe-area-inset-right));
+  width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.14);color:#fff;font-size:21px;cursor:pointer;
+}
 .iban{
-  width:100%;
-  padding:16px 14px;
-  border-radius:12px;
-  font-size:16.5px;
-  letter-spacing:.06em;
-  word-break:break-word;
-  background:linear-gradient(var(--paper),var(--paper)) padding-box,var(--oro) border-box;
-  border:2px solid transparent;
-  font-weight:500;
+  width:100%;padding:15px 12px;border-radius:12px;font-size:16px;letter-spacing:.06em;word-break:break-word;
+  background:linear-gradient(var(--paper),var(--paper)) padding-box,var(--oro) border-box;border:2px solid transparent;font-weight:500;
 }
 .modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(30,22,26,.55);backdrop-filter:blur(4px);padding:20px}
-.modal-card{width:min(90vw,390px);background:var(--grano),var(--paper);border:1px solid rgba(184,137,58,.6);border-radius:14px;padding:26px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.modal-card{width:min(90vw,390px);background:var(--grano),var(--paper);border:1px solid rgba(197,155,67,.6);border-radius:14px;padding:26px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
 [hidden]{display:none!important}
-
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <defs>
-  <linearGradient id="oroAnillo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2bd"/><stop offset=".3" stop-color="#dcae4f"/><stop offset=".55" stop-color="#8f6420"/><stop offset=".8" stop-color="#eecd7e"/><stop offset="1" stop-color="#a97b2d"/></linearGradient>
-  <clipPath id="arriba"><rect x="38" y="4" width="20" height="24"/></clipPath>
-  <g id="anA"><path fill="url(#oroAnillo)" fill-rule="evenodd" stroke="rgba(110,70,15,.55)" stroke-width=".6" d="M14 32a22 22 0 1 0 44 0a22 22 0 1 0-44 0M19 32a17 17 0 1 0 34 0a17 17 0 1 0-34 0z"/><path d="M17.7 25.3A19.5 19.5 0 0 1 36 12.5" fill="none" stroke="#fffbe0" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/></g>
-  <g id="anB"><path fill="url(#oroAnillo)" fill-rule="evenodd" stroke="rgba(110,70,15,.55)" stroke-width=".6" d="M38 32a22 22 0 1 0 44 0a22 22 0 1 0-44 0M43 32a17 17 0 1 0 34 0a17 17 0 1 0-34 0z"/><path d="M41.7 25.3A19.5 19.5 0 0 1 60 12.5" fill="none" stroke="#fffbe0" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/></g>
- </defs>
- <symbol id="alianzas" viewBox="0 0 96 64"><use href="#anA"/><use href="#anB"/><use href="#anA" clip-path="url(#arriba)"/></symbol>
- <symbol id="i-pre" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 19h22l-2.5 20a2 2 0 0 1-2 1.8h-13a2 2 0 0 1-2-1.8z"/><path d="M15 27h18"/><circle cx="36" cy="16" r="5"/><path d="M36 11v10M31 16h10"/><path d="M25 21L31 7"/></g></symbol>
- <symbol id="i-cer" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 43V22a14 14 0 0 1 28 0v21"/><path d="M16 43V22a8 8 0 0 1 16 0v21"/><circle cx="24" cy="7" r="2.3"/><circle cx="11.5" cy="14" r="2"/><circle cx="36.5" cy="14" r="2"/><path d="M6 43h36"/></g></symbol>
- <symbol id="i-coc" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h30L24 28z"/><path d="M24 28v13M16 41h16"/><circle cx="31" cy="15" r="2.2"/><path d="M29 20l7-11"/></g></symbol>
- <symbol id="i-ban" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 34a17 17 0 0 1 34 0z"/><path d="M4 38h40"/><circle cx="24" cy="12" r="2"/><path d="M24 14v3"/><path d="M14 27a11 11 0 0 1 6-8"/></g></symbol>
- <symbol id="i-bar" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3v9"/><circle cx="24" cy="26" r="13"/><path d="M11 26h26M24 13v26M14.5 17.5c6.5 3 12.5 3 19 0M14.5 34.5c6.5-3 12.5-3 19 0"/><path d="M41 8v7M37.5 11.5h7"/></g></symbol>
- <symbol id="i-dress" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4v12l-9 28h28l-9-28V4"/><path d="M19 16h10"/><path d="M19 4c1.5 4 8.5 4 10 0"/></g></symbol>
- <symbol id="i-tie" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 25L9 17v16zM24 25l15-8v16z"/><rect x="20.5" y="21" width="7" height="8" rx="2"/></g></symbol>
- <symbol id="flor" viewBox="-20 -20 40 40"><g fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1"><ellipse rx="5" ry="10" cy="-9"/><ellipse rx="5" ry="10" cy="-9" transform="rotate(72)"/><ellipse rx="5" ry="10" cy="-9" transform="rotate(144)"/><ellipse rx="5" ry="10" cy="-9" transform="rotate(216)"/><ellipse rx="5" ry="10" cy="-9" transform="rotate(288)"/></g><circle r="3" fill="currentColor"/></symbol>
-</svg>
-
-<div class="petalos" id="petalos" aria-hidden="true"></div>
 
 <button class="audio-btn oculto-audio" id="audioToggle" type="button" aria-label="Silenciar o activar música" title="Música">
   <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </button>
 <audio id="bgm" src="musica.mp3" loop preload="none"></audio>
 
-<!-- Folio plegado en 3 por arriba y por abajo con sello al medio -->
-<div class="trifold-overlay" id="trifold">
-  <div class="trifold-wrap" id="trifoldWrap">
-    <div class="trifold-panel panel-top">
-      <div class="trifold-title">Save the date</div>
-    </div>
-    <div class="trifold-panel panel-mid">
-      <svg class="rings" style="width:76px;height:50px"><use href="#alianzas"/></svg>
-      <div class="trifold-names">Elena &amp; Raúl</div>
-    </div>
-    <div class="trifold-panel panel-bot">
-      <div class="trifold-date">04 · SEPTIEMBRE · 2027</div>
-    </div>
-    <button class="sello-centro" id="selloAbrir" type="button" aria-label="Abrir invitación plegada">
+<div class="sobre-lacre" id="sobreLacre">
+  <div class="sobre-card" id="sobreCard" role="button" tabindex="0" aria-label="Abrir invitación">
+    <svg class="filigrana" viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="150" cy="210" r="115"/>
+        <circle cx="150" cy="210" r="132" stroke-dasharray="4 6"/>
+        <path d="M40 70c45 10 70 35 80 75M260 70c-45 10-70 35-80 75M40 350c45-10 70-35 80-75M260 350c-45-10-70-35-80-75"/>
+      </g>
+    </svg>
+    <div class="sobre-top-badge">Save the date · 04 · 09 · 2027</div>
+    <div class="solapa-izq" aria-hidden="true"></div>
+    <div class="solapa-der" aria-hidden="true"></div>
+    <button class="lacre-btn" id="lacreBtn" type="button" aria-label="Romper sello y abrir invitación">
       <span>E&amp;R</span>
     </button>
+    <div class="sobre-footer-note">Elena &amp; Raúl · Finca de la Plata</div>
   </div>
-  <div class="trifold-hint">Toca el sello para abrir el folio y desenrollar el pergamino</div>
+  <div class="sobre-hint">Toca el sello dorado para abrir la invitación</div>
 </div>
 
-<!-- Pergamino grande desenrollándose hacia abajo -->
-<main class="scroll-stage" id="scrollStage">
-  <div class="rodillo" aria-hidden="true"></div>
-  <div class="pergamino-clip" id="pergaminoClip">
-    <div class="pergamino-sheet">
+<main class="inv-main" id="invMain">
+  <div class="sheet">
 
-      <section class="bloque" id="b1">
-        <div style="font-family:'Italianno',cursive;font-size:38px;color:#6d2f40;line-height:1">Save the date</div>
-        <div class="nombres"><div class="nombre">Elena</div><svg class="rings"><use href="#alianzas"/></svg><div class="nombre">Raúl</div></div>
-        <figure class="arco" data-zoom="Elena & Raúl · 4 de septiembre de 2027">
-          <div>
-            <img src="fotos/foto1.jpg" alt="Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
-            <span class="zoom-badge" aria-hidden="true">⤢</span>
+    <section class="sec" id="s1">
+      <div class="kicker">Nos casamos · 04 de septiembre de 2027</div>
+      <div class="script-title">Elena &amp; Raúl</div>
+      <div class="sub-serif">Un día inolvidable en Finca de la Plata</div>
+      <div class="hero-frame" data-zoom="Elena & Raúl · 4 de septiembre de 2027">
+        <img src="fotos/foto1.jpg" alt="Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
+        <div class="hero-overlay">
+          <div class="fecha-hero">04 · septiembre · 2027 · Cubas de la Sagra</div>
+          <div class="cta-hero">Toca la foto para verla ampliada</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="s2">
+      <div class="sub-serif">Donde empieza nuestra gran celebración</div>
+      <h2>Cuenta atrás</h2>
+      <div class="pillars-box">
+        <div class="pillars-row">
+          <svg class="pillar-svg" viewBox="0 0 44 112" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <rect x="6" y="6" width="32" height="9" rx="2"/>
+            <path d="M9 15h26M12 15v80M22 15v80M32 15v80M9 95h26"/>
+            <rect x="5" y="95" width="34" height="11" rx="2"/>
+          </svg>
+          <div class="cuenta" id="cuenta">
+            <div><b id="cd">–</b><small>días</small></div>
+            <div><b id="ch">–</b><small>horas</small></div>
+            <div><b id="cm">–</b><small>min</small></div>
           </div>
-        </figure>
-        <p class="fecha">04 · septiembre · 2027</p>
-      </section>
-
-      <section class="bloque" id="b2">
-        <h2>Tu presencia es importante para nosotros</h2>
-        <div class="par">
-          <figure class="pola" data-zoom="Nuestros momentos · Elena y Raúl">
-            <div>
-              <img src="fotos/foto2.jpg" alt="Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
-              <span class="zoom-badge" aria-hidden="true">⤢</span>
-            </div>
-          </figure>
-          <figure class="pola" data-zoom="Camino al 4 de septiembre">
-            <div>
-              <img src="fotos/foto3.jpg" alt="Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
-              <span class="zoom-badge" aria-hidden="true">⤢</span>
-            </div>
-          </figure>
+          <svg class="pillar-svg" viewBox="0 0 44 112" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <rect x="6" y="6" width="32" height="9" rx="2"/>
+            <path d="M9 15h26M12 15v80M22 15v80M32 15v80M9 95h26"/>
+            <rect x="5" y="95" width="34" height="11" rx="2"/>
+          </svg>
         </div>
-        <p>Hay días que se esperan toda la vida. Este es uno de ellos, y no queremos vivirlo sin vosotros.</p>
-        <div class="cuenta" id="cuenta">
-          <div><b id="cd">–</b><small>días</small></div>
-          <div><b id="ch">–</b><small>horas</small></div>
-          <div><b id="cm">–</b><small>min</small></div>
-        </div>
-        <div class="cal" aria-hidden="true"><span class="mes">Septiembre 2027</span><span class="d">L</span><span class="d">M</span><span class="d">X</span><span class="d">J</span><span class="d">V</span><span class="d">S</span><span class="d">D</span><span class="n"></span><span class="n"></span><span class="n">1</span><span class="n">2</span><span class="n">3</span><span class="n hoy"><svg viewBox="0 0 24 24"><path d="M12 21.5C5 16.8 2 13.2 2 9.4 2 6.6 4.2 4.5 6.9 4.5c1.9 0 3.7 1 5.1 3 1.4-2 3.2-3 5.1-3C19.8 4.5 22 6.6 22 9.4c0 3.8-3 7.4-10 12.1z"/></svg><b>4</b></span><span class="n">5</span><span class="n">6</span><span class="n">7</span><span class="n">8</span><span class="n">9</span><span class="n">10</span><span class="n">11</span><span class="n">12</span><span class="n">13</span><span class="n">14</span><span class="n">15</span><span class="n">16</span><span class="n">17</span><span class="n">18</span><span class="n">19</span><span class="n">20</span><span class="n">21</span><span class="n">22</span><span class="n">23</span><span class="n">24</span><span class="n">25</span><span class="n">26</span><span class="n">27</span><span class="n">28</span><span class="n">29</span><span class="n">30</span></div>
-      </section>
+        <p class="aviso">Hay días que se esperan toda la vida y no queremos vivirlo sin vosotros.</p>
+      </div>
+    </section>
 
-      <section class="bloque" id="b3">
-        <h2>El lugar</h2>
-        <figure class="arco ancho" data-zoom="Finca de la Plata · Cubas de la Sagra">
-          <div>
+    <section class="sec" id="s3">
+      <div class="script-title" style="font-size:52px">Nuestros momentos</div>
+      <p class="aviso" style="margin-top:-4px">Desliza hacia un lado o usa las flechas para pasar las fotos</p>
+      <div class="galeria-wrap">
+        <div class="carrusel-viewport" id="carruselFotos" aria-label="Galería deslizable de fotos">
+          <div class="slide-foto" data-zoom="Momento 1 · Elena y Raúl">
+            <img src="fotos/foto2.jpg" alt="Foto 2 · Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
+            <div class="slide-caption">1 / 3 · Nuestros recuerdos</div>
+          </div>
+          <div class="slide-foto" data-zoom="Momento 2 · Elena y Raúl">
+            <img src="fotos/foto3.jpg" alt="Foto 3 · Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
+            <div class="slide-caption">2 / 3 · Camino al gran día</div>
+          </div>
+          <div class="slide-foto" data-zoom="Momento 3 · Finca de la Plata">
+            <img src="fotos/foto4.jpg.jfif" alt="Foto 4 · Finca de la Plata" onerror="this.parentNode.classList.add('vacio')">
+            <div class="slide-caption">3 / 3 · Finca de la Plata</div>
+          </div>
+        </div>
+        <div class="carrusel-controles">
+          <button class="flecha-btn" id="prevFoto" type="button" aria-label="Foto anterior">‹</button>
+          <div class="dots-row" id="dotsFotos">
+            <button class="dot-btn activa" type="button" data-i="0" aria-label="Ir a foto 1"></button>
+            <button class="dot-btn" type="button" data-i="1" aria-label="Ir a foto 2"></button>
+            <button class="dot-btn" type="button" data-i="2" aria-label="Ir a foto 3"></button>
+          </div>
+          <button class="flecha-btn" id="nextFoto" type="button" aria-label="Foto siguiente">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="s4">
+      <div class="drape-card">
+        <svg class="drape-svg" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="cortinaOro" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f5df97"/>
+              <stop offset="55%" stop-color="#c59b43"/>
+              <stop offset="100%" stop-color="#8e6722"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 0 H115 C95 45, 82 82, 48 112 C25 85, 12 45, 0 0 Z" fill="url(#cortinaOro)"/>
+          <path d="M360 0 H245 C265 45, 278 82, 312 112 C335 85, 348 45, 360 0 Z" fill="url(#cortinaOro)"/>
+          <path d="M105 0 Q180 28 255 0" fill="none" stroke="#c59b43" stroke-width="1.5"/>
+        </svg>
+        <div class="drape-content">
+          <div class="script-title" style="font-size:48px;margin-top:14px">El lugar</div>
+          <div class="lugar-foto" data-zoom="Finca de la Plata · Cubas de la Sagra">
             <img src="fotos/foto4.jpg.jfif" alt="Finca de la Plata" onerror="this.parentNode.classList.add('vacio')">
-            <span class="zoom-badge" aria-hidden="true">⤢</span>
           </div>
-        </figure>
-        <p style="font-size:19px"><b style="font-weight:500">Finca de la Plata</b><br>Cubas de la Sagra</p>
-        <a class="btn suave" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Finca+de+la+Plata+Cubas+de+la+Sagra">Cómo llegar</a>
-      </section>
-
-      <section class="bloque" id="b4">
-        <h2>El día</h2>
-        <div class="dia">
-          <div class="hito"><div class="txt"><svg class="ico"><use href="#i-pre"/></svg><b>Precóctel</b><i>18:30</i></div><svg class="nodo"><use href="#flor"/></svg></div>
-          <div class="hito"><div class="txt"><svg class="ico"><use href="#i-cer"/></svg><b>Ceremonia</b><i>19:00</i></div><svg class="nodo"><use href="#flor"/></svg></div>
-          <div class="hito"><div class="txt"><svg class="ico"><use href="#i-coc"/></svg><b>Cóctel</b><i>19:30</i></div><svg class="nodo"><use href="#flor"/></svg></div>
-          <div class="hito"><div class="txt"><svg class="ico"><use href="#i-ban"/></svg><b>Banquete</b><i>21:00</i></div><svg class="nodo"><use href="#flor"/></svg></div>
-          <div class="hito"><div class="txt"><svg class="ico"><use href="#i-bar"/></svg><b>Barra libre</b><i>00:00</i></div><svg class="nodo"><use href="#flor"/></svg></div>
+          <p style="font-size:18px"><b style="font-weight:500">Finca de la Plata</b><br><span style="color:#6c5c58">Cubas de la Sagra</span></p>
+          <a class="btn suave" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Finca+de+la+Plata+Cubas+de+la+Sagra">Abrir en Google Maps</a>
         </div>
-        <button class="btn suave" id="calendario" type="button">Añadir al calendario</button>
-      </section>
+      </div>
+    </section>
 
-      <section class="bloque" id="b5">
-        <h2>Dress code</h2>
-        <div class="sep"><svg><use href="#flor"/></svg></div>
-        <p class="fecha" style="font-size:32px">Elegante</p>
-        <p>Queremos veros guapísimos y cómodos para bailar hasta el final.</p>
+    <section class="sec" id="s5">
+      <div class="script-title" style="font-size:48px">Programa del día</div>
+      <div class="timeline-list">
+        <div class="t-item"><div class="t-hora">18:30</div><div class="t-titulo">Precóctel</div><div class="t-desc">Llegada de invitados y primera copa</div></div>
+        <div class="t-item"><div class="t-hora">19:00</div><div class="t-titulo">Ceremonia</div><div class="t-desc">El momento del «sí, quiero»</div></div>
+        <div class="t-item"><div class="t-hora">19:30</div><div class="t-titulo">Cóctel</div><div class="t-desc">Brindis y aperitivos al aire libre</div></div>
+        <div class="t-item"><div class="t-hora">21:00</div><div class="t-titulo">Banquete</div><div class="t-desc">Cena y celebración en la finca</div></div>
+        <div class="t-item"><div class="t-hora">00:00</div><div class="t-titulo">Barra libre</div><div class="t-desc">Música y baile hasta que el cuerpo aguante</div></div>
+      </div>
+      <button class="btn suave" id="calendario" type="button">Añadir al calendario</button>
+    </section>
+
+    <section class="sec" id="s6">
+      <div class="ornate-box">
+        <svg class="chande-svg" viewBox="0 0 90 54" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+          <path d="M45 4v14M22 24h46M22 24c0 12 10 18 23 18s23-6 23-18"/>
+          <path d="M22 24v-6M33 24v-8M45 24v-6M57 24v-8M68 24v-6"/>
+          <circle cx="22" cy="14" r="1.5"/><circle cx="33" cy="12" r="1.5"/><circle cx="45" cy="14" r="1.5"/><circle cx="57" cy="12" r="1.5"/><circle cx="68" cy="14" r="1.5"/>
+          <path d="M36 48h18"/>
+        </svg>
+        <h2>Dress code · Elegante</h2>
+        <p>Queremos veros guapísimos y cómodos para celebrar todo el día.</p>
         <div class="codigo">
-          <div><svg class="ico"><use href="#i-dress"/></svg><b>Ellas</b><span>Vestido largo, midi o de cóctel</span></div>
-          <div><svg class="ico"><use href="#i-tie"/></svg><b>Ellos</b><span>Traje con corbata o pajarita</span></div>
+          <div><b>Ellas</b><span>Vestido largo, midi o de cóctel</span></div>
+          <div><b>Ellos</b><span>Traje con corbata o pajarita</span></div>
         </div>
         <p class="aviso">Os pedimos evitar el blanco, el marfil y el crema, que reservamos para la novia.</p>
-      </section>
+      </div>
+    </section>
 
-      <section class="bloque" id="b6">
-        <h2>Confirma tu asistencia</h2>
-        <p class="aviso" style="margin-top:-6px">Por favor, confirma antes del <b style="font-weight:500">30 de junio</b></p>
-        <form id="rsvp" novalidate>
-          <div class="eleccion"><button type="button" class="op" data-v="si">Sí, allí estaré</button><button type="button" class="op" data-v="no">No podré ir</button></div>
-          <div class="detalles" id="detalles" hidden>
-            <label>Nombre y apellidos<input id="nombre" autocomplete="name" placeholder="Ej. Laura García"><small id="errNombre" hidden style="color:#c0392b">Escribe tu nombre y apellidos</small></label>
-            <label id="lblAcomp">Acompañantes (nombre y apellidos de cada uno)<textarea id="acomp" placeholder="Si vienes solo, déjalo en blanco"></textarea></label>
-            <div id="logistica" hidden>
-              <div class="lab">¿Necesitarás hotel?<small class="hotel">HA Parla · Av. del Leguario, 2, Parla · <a href="https://hahoteles.es/ha-hoteles-parla/" target="_blank" rel="noopener">Ver hotel</a></small><div class="seg" data-k="hotel"><button type="button" data-v="Sí">Sí</button><button type="button" data-v="No">No</button></div></div>
-              <div class="lab" id="lblTrans" hidden style="margin-top:12px">¿Quieres transporte del hotel a la finca y vuelta al hotel al acabar la fiesta?<div class="seg" data-k="transporte"><button type="button" data-v="Sí">Sí</button><button type="button" data-v="No">No</button></div></div>
-            </div>
-            <label id="lblObs">Alergias u observaciones<textarea id="obs" placeholder="Si no hay ninguna, déjalo en blanco"></textarea></label>
-            <button class="btn oro" type="submit" style="align-self:center;min-width:55%">Enviar</button>
+    <section class="sec" id="s7">
+      <h2>Confirma tu asistencia</h2>
+      <p class="aviso" style="margin-top:-4px">Por favor, confirma antes del <b style="font-weight:500">30 de junio</b></p>
+      <form id="rsvp" novalidate>
+        <div class="eleccion">
+          <button type="button" class="op" data-v="si">Sí, allí estaré</button>
+          <button type="button" class="op" data-v="no">No podré ir</button>
+        </div>
+        <div class="detalles" id="detalles" hidden>
+          <label>Nombre y apellidos<input id="nombre" autocomplete="name" placeholder="Ej. Laura García"><small id="errNombre" hidden style="color:#c0392b">Escribe tu nombre y apellidos</small></label>
+          <label id="lblAcomp">Acompañantes (nombre y apellidos de cada uno)<textarea id="acomp" placeholder="Si vienes solo, déjalo en blanco"></textarea></label>
+          <div id="logistica" hidden>
+            <div class="lab">¿Necesitarás hotel?<small class="hotel">HA Parla · Av. del Leguario, 2, Parla · <a href="https://hahoteles.es/ha-hoteles-parla/" target="_blank" rel="noopener">Ver hotel</a></small><div class="seg" data-k="hotel"><button type="button" data-v="Sí">Sí</button><button type="button" data-v="No">No</button></div></div>
+            <div class="lab" id="lblTrans" hidden style="margin-top:12px">¿Quieres transporte del hotel a la finca y vuelta al hotel al acabar la fiesta?<div class="seg" data-k="transporte"><button type="button" data-v="Sí">Sí</button><button type="button" data-v="No">No</button></div></div>
           </div>
-        </form>
-      </section>
+          <label id="lblObs">Alergias u observaciones<textarea id="obs" placeholder="Si no hay ninguna, déjalo en blanco"></textarea></label>
+          <button class="btn oro" type="submit" style="align-self:center;min-width:55%">Enviar</button>
+        </div>
+      </form>
+    </section>
 
-      <section class="bloque" id="b7">
-        <h2>Regalo</h2>
-        <div class="sep"><svg><use href="#flor"/></svg></div>
-        <p>Vuestra presencia es el mejor regalo. Si además queréis tener un detalle con nosotros, podéis hacerlo en nuestra cuenta.</p>
-        <button class="btn" id="verDatos" type="button">Ver datos</button>
-        <figure class="arco" style="width:82%;margin-top:8px" data-zoom="Gracias por acompañarnos · Elena & Raúl">
-          <div>
-            <img src="fotos/foto5jpg" alt="Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
-            <span class="zoom-badge" aria-hidden="true">⤢</span>
-          </div>
-        </figure>
-        <div style="font-family:'Italianno',cursive;font-size:46px;color:#6d2f40;line-height:1.1;margin-top:6px">Os esperamos</div>
-        <div class="nombres"><div class="nombre">Elena</div><svg class="rings"><use href="#alianzas"/></svg><div class="nombre">Raúl</div></div>
-        <p class="fecha">04 · septiembre · 2027</p>
-      </section>
+    <section class="sec" id="s8">
+      <h2>Regalo</h2>
+      <p>Vuestra presencia es el mejor regalo. Si además queréis tener un detalle con nosotros, podéis hacerlo en nuestra cuenta.</p>
+      <button class="btn" id="verDatos" type="button">Ver datos</button>
+      <div class="hero-frame" style="aspect-ratio:4/3;margin-top:8px" data-zoom="Gracias por estar · Elena & Raúl">
+        <img src="fotos/foto5.jpg" alt="Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
+      </div>
+      <div class="script-title" style="font-size:44px;margin-top:6px">Os esperamos</div>
+      <p class="sub-serif">Elena &amp; Raúl · 04 · 09 · 2027</p>
+    </section>
 
-    </div>
   </div>
-  <div class="rodillo" aria-hidden="true"></div>
 </main>
 
-<!-- Visor de foto con zoom al pinchar -->
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Vista ampliada de la foto">
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar foto">✕</button>
-  <div class="lightbox-box">
-    <img id="lightboxImg" src="" alt="">
-  </div>
+  <div class="lightbox-box"><img id="lightboxImg" src="" alt=""></div>
   <div class="lightbox-cap" id="lightboxCap"></div>
 </div>
 
-<!-- Modal IBAN -->
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Datos del regalo">
  <div class="modal-card">
   <h2>Regalo</h2>
@@ -719,24 +446,10 @@ input.err{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.2)}
 </div>
 
 <script>
-// ===== DATOS QUE DEBES CAMBIAR =====
-const CORREO   = "raul.frutos93@gmail.com";       // correo donde llegan las confirmaciones
-const CLAVE    = "92bee914-2b9c-429b-911f-c8dcba7c1b28"; // clave de Web3Forms (envío automático)
-const IBAN     = "ES00 0000 0000 0000 0000 0000"; // vuestro número de cuenta
-// ===================================
+const CORREO   = "raul.frutos93@gmail.com";
+const CLAVE    = "92bee914-2b9c-429b-911f-c8dcba7c1b28";
+const IBAN     = "ES00 0000 0000 0000 0000 0000";
 
-const pet=document.getElementById('petalos');
-for(let k=0;k<14;k++){
-  const s=document.createElement('span');
-  s.style.left=Math.random()*100+'%';
-  s.style.setProperty('--dx',(Math.random()*120-60)+'px');
-  s.style.animationDuration=(10+Math.random()*9)+'s';
-  s.style.animationDelay=(-Math.random()*14)+'s';
-  s.style.transform='scale('+(.6+Math.random()*.75)+')';
-  pet.appendChild(s);
-}
-
-// Música con fade-in + botón de silenciar/activar
 const bgm=document.getElementById('bgm'), audioToggle=document.getElementById('audioToggle');
 let fadeTimer=null, userMuted=false;
 function play(){
@@ -755,78 +468,100 @@ function play(){
 }
 audioToggle.onclick=()=>{
   if(bgm.paused){
-    userMuted=false;
-    bgm.volume=.85;
+    userMuted=false;bgm.volume=.85;
     bgm.play().then(()=>audioToggle.classList.add('playing')).catch(()=>{});
   } else {
-    userMuted=true;
-    clearInterval(fadeTimer);
-    bgm.pause();
-    audioToggle.classList.remove('playing');
+    userMuted=true;clearInterval(fadeTimer);bgm.pause();audioToggle.classList.remove('playing');
   }
 };
 
-// Folio plegado en 3 -> desenrollado hacia abajo como pergamino
-const trifold=document.getElementById('trifold');
-const selloAbrir=document.getElementById('selloAbrir');
-const trifoldWrap=document.getElementById('trifoldWrap');
-const scrollStage=document.getElementById('scrollStage');
-const bloques=[...document.querySelectorAll('.bloque')];
+const sobreLacre=document.getElementById('sobreLacre');
+const lacreBtn=document.getElementById('lacreBtn');
+const sobreCard=document.getElementById('sobreCard');
+const invMain=document.getElementById('invMain');
+const secs=[...document.querySelectorAll('.sec')];
 
-function revelarBloquesGraduales(){
+function revelarSecciones(){
   const io=new IntersectionObserver((entries)=>{
     entries.forEach(en=>{
       if(en.isIntersecting){
-        en.target.classList.add('reveal');
+        en.target.classList.add('show');
         io.unobserve(en.target);
       }
     });
-  },{threshold:.1});
-  bloques.forEach((b,idx)=>{
-    io.observe(b);
-    if(idx===0)setTimeout(()=>b.classList.add('reveal'),180);
-    if(idx===1)setTimeout(()=>b.classList.add('reveal'),520);
+  },{threshold:.08});
+  secs.forEach((s,idx)=>{
+    io.observe(s);
+    if(idx===0)setTimeout(()=>s.classList.add('show'),140);
+    if(idx===1)setTimeout(()=>s.classList.add('show'),420);
   });
 }
 
-function abrirFolioPergamino(){
-  if(trifold.classList.contains('abriendo'))return;
-  trifold.classList.add('abriendo');
+function abrirInvitacion(){
+  if(sobreLacre.classList.contains('abriendo'))return;
+  sobreLacre.classList.add('abriendo');
   play();
-
   setTimeout(()=>{
-    scrollStage.classList.add('visible');
+    invMain.classList.add('visible');
     audioToggle.classList.remove('oculto-audio');
-    requestAnimationFrame(()=>scrollStage.classList.add('unrolling'));
-    revelarBloquesGraduales();
-  },750);
-
-  setTimeout(()=>{
-    trifold.classList.add('fuera');
-  },1450);
-
-  setTimeout(()=>{
-    trifold.remove();
-  },2300);
+    revelarSecciones();
+  },620);
+  setTimeout(()=>sobreLacre.classList.add('fuera'),1150);
+  setTimeout(()=>sobreLacre.remove(),1950);
 }
 
-selloAbrir.addEventListener('click',e=>{e.stopPropagation();abrirFolioPergamino()});
-trifoldWrap.addEventListener('click',abrirFolioPergamino);
+lacreBtn.addEventListener('click',e=>{e.stopPropagation();abrirInvitacion()});
+sobreCard.addEventListener('click',abrirInvitacion);
+sobreCard.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirInvitacion()}});
 
-// Zoom al pinchar en cualquier foto
+const carrusel=document.getElementById('carruselFotos');
+const slides=[...carrusel.querySelectorAll('.slide-foto')];
+const dots=[...document.querySelectorAll('#dotsFotos .dot-btn')];
+const prevFoto=document.getElementById('prevFoto');
+const nextFoto=document.getElementById('nextFoto');
+let fotoActual=0;
+
+function irAFoto(idx){
+  const total=slides.length;
+  fotoActual=((idx%total)+total)%total;
+  carrusel.scrollTo({left:fotoActual*carrusel.clientWidth,behavior:'smooth'});
+  dots.forEach((d,i)=>d.classList.toggle('activa',i===fotoActual));
+}
+
+prevFoto.addEventListener('click',()=>irAFoto(fotoActual-1));
+nextFoto.addEventListener('click',()=>irAFoto(fotoActual+1));
+dots.forEach(d=>d.addEventListener('click',()=>irAFoto(Number(d.dataset.i))));
+
+let scrollTimer=null;
+carrusel.addEventListener('scroll',()=>{
+  clearTimeout(scrollTimer);
+  scrollTimer=setTimeout(()=>{
+    if(!carrusel.clientWidth)return;
+    const idx=Math.round(carrusel.scrollLeft/carrusel.clientWidth);
+    if(idx!==fotoActual && idx>=0 && idx<slides.length){
+      fotoActual=idx;
+      dots.forEach((d,i)=>d.classList.toggle('activa',i===fotoActual));
+    }
+  },80);
+},{passive:true});
+
+window.addEventListener('resize',()=>{
+  carrusel.scrollLeft=fotoActual*carrusel.clientWidth;
+});
+
 const lightbox=document.getElementById('lightbox');
 const lightboxImg=document.getElementById('lightboxImg');
 const lightboxCap=document.getElementById('lightboxCap');
 const lightboxClose=document.getElementById('lightboxClose');
 
-document.querySelectorAll('figure[data-zoom]').forEach(fig=>{
-  fig.addEventListener('click',()=>{
-    const img=fig.querySelector('img');
+document.querySelectorAll('[data-zoom]').forEach(el=>{
+  el.addEventListener('click',()=>{
+    const img=el.querySelector('img');
     if(!img || !img.complete || img.naturalWidth===0)return;
     lightboxImg.src=img.currentSrc || img.src;
     lightboxImg.alt=img.alt || 'Foto ampliada';
     lightboxImg.classList.remove('zoomed');
-    lightboxCap.textContent=fig.dataset.zoom || '';
+    lightboxCap.textContent=el.dataset.zoom || '';
     lightbox.hidden=false;
   });
 });
@@ -843,7 +578,6 @@ function cerrarLightbox(){
 lightboxClose.addEventListener('click',cerrarLightbox);
 lightbox.addEventListener('click',cerrarLightbox);
 
-// Cuenta atrás
 const boda=new Date(2027,8,4,19,0);
 function tick(){
   const d=Math.max(0,boda-new Date());
@@ -853,7 +587,6 @@ function tick(){
 }
 tick();setInterval(tick,30000);
 
-// Regalo
 document.getElementById('iban').textContent=IBAN;
 document.getElementById('copiar').onclick=async e=>{
   try{
@@ -874,7 +607,6 @@ document.addEventListener('keydown',e=>{
   }
 });
 
-// Confirmación (conexiones intactas)
 let asiste=null;
 const nombre=document.getElementById('nombre'), obs=document.getElementById('obs'), acomp=document.getElementById('acomp'), errN=document.getElementById('errNombre');
 document.querySelector('.eleccion').addEventListener('click',e=>{
@@ -917,12 +649,11 @@ document.getElementById('rsvp').addEventListener('submit',e=>{
    .then(d=>{
      if(!d.success)throw new Error('fallo');
      const extraBtn = asiste ? `<button class="btn suave" type="button" onclick="document.getElementById('calendario').click()">Guardar fecha en calendario</button>` : '';
-     document.getElementById('rsvp').innerHTML=`<div class="gracias"><div class="nombre" style="font-size:46px">¡Gracias!</div><p>${asiste?'Hemos recibido tu confirmación. ¡Nos vemos el 4 de septiembre!':'Hemos recibido tu respuesta. Te echaremos de menos.'}</p>${extraBtn}</div>`;
+     document.getElementById('rsvp').innerHTML=`<div class="gracias"><div class="script-title" style="font-size:46px">¡Gracias!</div><p>${asiste?'Hemos recibido tu confirmación. ¡Nos vemos el 4 de septiembre!':'Hemos recibido tu respuesta. Te echaremos de menos.'}</p>${extraBtn}</div>`;
    })
    .catch(porCorreo);
 });
 
-// Añadir al calendario
 document.getElementById('calendario').onclick=()=>{
   if(/Android/i.test(navigator.userAgent)){
     const e=encodeURIComponent;
