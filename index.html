@@ -32,15 +32,10 @@ body{
 body::before{
   content:"";
   position:fixed;
-  inset:-24px;
+  inset:0;
   z-index:0;
   pointer-events:none;
-  background:
-    linear-gradient(rgba(250,247,242,.38), rgba(243,237,227,.46)),
-    url("fotos/fondo-acuarela.jpg.jpeg") center/cover no-repeat,
-    radial-gradient(circle at 50% 0%, #ffffff 0%, #f7f2ea 58%, #ece2d3 100%);
-  filter:blur(14px) saturate(1.12);
-  transform:scale(1.06);
+  background:radial-gradient(circle at 50% 0%, #ffffff 0%, #f7f2ea 58%, #ece2d3 100%);
 }
 .audio-btn{
   position:fixed;top:max(14px, env(safe-area-inset-top));right:max(14px, env(safe-area-inset-right));
@@ -116,12 +111,18 @@ body::before{
 }
 .sheet::before{
   content:"";
-  position:absolute;inset:-24px;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(circle at 12% 10%, rgba(250,247,242,.82), rgba(250,247,242,.58) 55%, rgba(243,237,227,.72)),
-    url("fotos/acuarela-fiestas.jpg.jpeg") center/cover no-repeat;
-  filter:blur(18px) saturate(1.08);
-  opacity:.26;
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(180deg, rgba(250,247,242,.72) 0%, rgba(243,237,227,.52) 50%, rgba(250,247,242,.74) 100%),
+    url("fotos/fondo-acuarela.jpg.jpeg"),
+    url("fotos/acuarela-fiestas.jpg.jpeg");
+  background-position:center top, center 12%, center 78%;
+  background-size:100% 100%, 130% auto, 130% auto;
+  background-repeat:no-repeat, repeat-y, repeat-y;
+  filter:blur(12px) saturate(1.15);
+  opacity:.52;
+  transform:translate3d(var(--acuarela-x, 0px), var(--acuarela-y, 0px), 0);
+  will-change:transform;
 }
 .sheet > *{position:relative;z-index:1}
 .sec{
@@ -704,6 +705,28 @@ document.getElementById('calendario').onclick=()=>{
   const a=document.createElement('a');a.href=url;a.download='boda-raul-y-elena.ics';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
 };
+
+// Desplazamiento suave de la capa de acuarela acompañando el scroll de las secciones
+(function(){
+  const sheet=document.querySelector('.sheet');
+  if(!sheet)return;
+  let ticking=false;
+  function updateWatercolorSlide(){
+    const rect=sheet.getBoundingClientRect();
+    const vh=window.innerHeight||800;
+    const progress=Math.max(0,Math.min(1,(vh-rect.top)/(rect.height+vh)));
+    const shiftX=(progress-.5)*-42;
+    const shiftY=(progress-.5)*-36;
+    sheet.style.setProperty('--acuarela-x',shiftX.toFixed(1)+'px');
+    sheet.style.setProperty('--acuarela-y',shiftY.toFixed(1)+'px');
+    ticking=false;
+  }
+  window.addEventListener('scroll',()=>{
+    if(!ticking){requestAnimationFrame(updateWatercolorSlide);ticking=true;}
+  },{passive:true});
+  updateWatercolorSlide();
+})();
 </script>
 </body>
 </html>
+```[cite: 15, 17]
