@@ -22,7 +22,11 @@
 *{box-sizing:border-box}
 html,body{min-height:100%;margin:0}
 body{
-  background:radial-gradient(circle at 50% 0%, #ffffff 0%, #f7f2ea 58%, #ece2d3 100%);
+  /* Para usar tu fondo en acuarela, guarda la imagen en fotos/fondo-acuarela.jpg */
+  background:
+    linear-gradient(rgba(250,247,242,.72), rgba(243,237,227,.78)),
+    url("fotos/fondo-acuarela.jpg") center/cover fixed no-repeat,
+    radial-gradient(circle at 50% 0%, #ffffff 0%, #f7f2ea 58%, #ece2d3 100%);
   color:var(--ink);
   font-family:Jost,system-ui,sans-serif;
   font-weight:300;
@@ -274,35 +278,8 @@ input.err{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.2)}
     <section class="sec" id="s1">
       <div class="kicker">Nos casamos · 04 de septiembre de 2027</div>
       <div class="script-title">Elena &amp; Raúl</div>
-      <div class="sub-serif">Un día inolvidable en Finca de la Plata</div>
-      <div class="hero-frame" data-zoom="Elena & Raúl · 4 de septiembre de 2027">
-        <img src="fotos/foto1.jpg" alt="Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
-        <div class="hero-overlay">
-          <div class="fecha-hero">04 · septiembre · 2027 · Cubas de la Sagra</div>
-          <div class="cta-hero">Toca la foto para verla ampliada</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="s2">
-      <div class="sub-serif">Donde empieza nuestra gran celebración</div>
-      <h2>Cuenta atrás</h2>
-      <div class="pillars-box">
-        <div class="pillars-row">
-          <svg class="pillar-svg" viewBox="0 0 44 112" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-            <rect x="6" y="6" width="32" height="9" rx="2"/>
-            <path d="M9 15h26M12 15v80M22 15v80M32 15v80M9 95h26"/>
-            <rect x="5" y="95" width="34" height="11" rx="2"/>
-          </svg>
-          <div class="cuenta" id="cuenta">
-            <div><b id="cd">–</b><small>días</small></div>
-            <div><b id="ch">–</b><small>horas</small></div>
-            <div><b id="cm">–</b><small>min</small></div>
-          </div>
-          <svg class="pillar-svg" viewBox="0 0 44 112" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-            <rect x="6" y="6" width="32" height="9" rx="2"/>
-            <path d="M9 15h26M12 15v80M22 15v80M32 15v80M9 95h26"/>
-                        <rect x="5" y="95" width="34" height="11" rx="2"/>
+      <div class="sub-serif
+        <rect x="5" y="95" width="34" height="11" rx="2"/>
           </svg>
         </div>
         <p class="aviso">Hay días que se esperan toda la vida y no queremos vivirlo sin vosotros.</p>
@@ -315,16 +292,12 @@ input.err{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.2)}
       <div class="galeria-wrap">
         <div class="carrusel-viewport" id="carruselFotos" aria-label="Galería deslizable de fotos">
           <div class="slide-foto" data-zoom="Momento 1 · Elena y Raúl">
-            <img src="fotos/foto2.jpg" alt="Foto 2 · Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
-            <div class="slide-caption">1 / 3 · Nuestros recuerdos</div>
+            <img src="fotos/foto2.jpg.png" alt="Foto 2 · Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
+            <div class="slide-caption">1 / 2 · Nuestros recuerdos</div>
           </div>
           <div class="slide-foto" data-zoom="Momento 2 · Elena y Raúl">
-            <img src="fotos/foto3.jpg" alt="Foto 3 · Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
-            <div class="slide-caption">2 / 3 · Camino al gran día</div>
-          </div>
-          <div class="slide-foto" data-zoom="Momento 3 · Finca de la Plata">
-            <img src="fotos/foto4.jpg.jfif" alt="Foto 4 · Finca de la Plata" onerror="this.parentNode.classList.add('vacio')">
-            <div class="slide-caption">3 / 3 · Finca de la Plata</div>
+            <img src="fotos/foto3.jpg.jpeg" alt="Foto 3 · Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
+            <div class="slide-caption">2 / 2 · Camino al gran día</div>
           </div>
         </div>
         <div class="carrusel-controles">
@@ -332,7 +305,6 @@ input.err{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.2)}
           <div class="dots-row" id="dotsFotos">
             <button class="dot-btn activa" type="button" data-i="0" aria-label="Ir a foto 1"></button>
             <button class="dot-btn" type="button" data-i="1" aria-label="Ir a foto 2"></button>
-            <button class="dot-btn" type="button" data-i="2" aria-label="Ir a foto 3"></button>
           </div>
           <button class="flecha-btn" id="nextFoto" type="button" aria-label="Foto siguiente">›</button>
         </div>
@@ -420,7 +392,7 @@ input.err{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.2)}
       <p>Vuestra presencia es el mejor regalo. Si además queréis tener un detalle con nosotros, podéis hacerlo en nuestra cuenta.</p>
       <button class="btn" id="verDatos" type="button">Ver datos</button>
       <div class="hero-frame" style="aspect-ratio:4/3;margin-top:8px" data-zoom="Gracias por estar · Elena & Raúl">
-        <img src="fotos/foto5.jpg" alt="Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
+        <img src="fotos/foto5jpg.jpeg" alt="Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
       </div>
       <div class="script-title" style="font-size:44px;margin-top:6px">Os esperamos</div>
       <p class="sub-serif">Elena &amp; Raúl · 04 · 09 · 2027</p>
@@ -678,4 +650,3 @@ document.getElementById('calendario').onclick=()=>{
 </script>
 </body>
 </html>
-            
