@@ -61,21 +61,30 @@ body::before{
 .sobre-lacre.fuera{opacity:0;pointer-events:none}
 .sobre-card{
   position:relative;width:min(94vw,430px);height:min(76dvh,600px);border-radius:14px;overflow:hidden;
-  background:radial-gradient(circle at 20% 15%, rgba(197,155,67,.12), transparent 45%),
-             radial-gradient(circle at 85% 85%, rgba(197,155,67,.12), transparent 45%),
-             var(--paper) var(--grano);
+  background:
+    linear-gradient(180deg, rgba(250,247,242,.36) 0%, rgba(250,247,242,.18) 50%, rgba(250,247,242,.42) 100%),
+    url("fotos/fondo-acuarela.jpg.jpeg") center / cover no-repeat,
+    var(--paper) var(--grano);
   border:1px solid rgba(197,155,67,.45);box-shadow:0 22px 48px rgba(46,38,36,.16);
   display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:24px 18px;cursor:pointer;
 }
+.sobre-card::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:url("fotos/fondo-acuarela.jpg.jpeg") center / cover no-repeat;
+  filter:blur(2px) saturate(1.12);opacity:.55;
+}
+.sobre-card > *{position:relative;z-index:2}
 .filigrana{position:absolute;inset:0;width:100%;height:100%;color:var(--gold);opacity:.15;pointer-events:none}
 .sobre-top-badge{
   position:relative;z-index:2;font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.22em;
   text-transform:uppercase;color:#7a6855;background:rgba(255,255,255,.75);
   border:1px solid rgba(197,155,67,.35);padding:5px 14px;border-radius:999px;
 }
-.solapa-izq,.solapa-der{
+.sobre-card > .solapa-izq,.sobre-card > .solapa-der{
   position:absolute;top:0;bottom:0;width:56%;z-index:3;
-  background:linear-gradient(180deg,#fcfaf5,#f2eadc);border-top:1px solid rgba(197,155,67,.4);
+  background:linear-gradient(180deg,rgba(252,250,245,.82),rgba(242,234,220,.78)),
+             url("fotos/fondo-acuarela.jpg.jpeg") center / cover no-repeat;
+  border-top:1px solid rgba(197,155,67,.4);
   box-shadow:0 8px 24px rgba(46,38,36,.12);transition:transform 1.1s cubic-bezier(.22,1,.36,1);pointer-events:none;
 }
 .solapa-izq{left:0;clip-path:polygon(0 0, 100% 50%, 0 100%);transform-origin:left center}
@@ -83,7 +92,7 @@ body::before{
 .sobre-lacre.abriendo .solapa-izq{transform:rotateY(-115deg) translateX(-12%)}
 .sobre-lacre.abriendo .solapa-der{transform:rotateY(115deg) translateX(12%)}
 .lacre-btn{
-  position:relative;z-index:6;width:92px;height:92px;border-radius:50%;
+  position:relative;z-index:6 !important;width:92px;height:92px;border-radius:50%;
   border:2px solid rgba(255,244,204,.75);
   background:radial-gradient(circle at 30% 25%, #f7e49c 0%, #cfa13e 45%, #8f641c 85%, #6d4a10 100%);
   box-shadow:inset 0 2px 4px rgba(255,255,255,.65), inset 0 -4px 8px rgba(55,32,4,.55), 0 12px 26px rgba(70,45,10,.34);
@@ -729,4 +738,4 @@ document.getElementById('calendario').onclick=()=>{
 </script>
 </body>
 </html>
-```[cite: 14]
+```[cite: 16]
