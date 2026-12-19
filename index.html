@@ -103,7 +103,7 @@ body::before{
 .inv-main.visible{opacity:1;transform:translateY(0);pointer-events:auto}
 .sheet{
   position:relative;overflow:hidden;
-  background:rgba(250,247,242,.74) var(--grano);
+  background:rgba(250,247,242,.46) var(--grano);
   backdrop-filter:blur(6px);
   border:1px solid rgba(197,155,67,.42);
   border-radius:16px;box-shadow:0 20px 46px rgba(46,38,36,.14);
@@ -111,16 +111,16 @@ body::before{
 }
 .sheet::before{
   content:"";
-  position:absolute;inset:0;z-index:0;pointer-events:none;
+  position:absolute;inset:-48px;z-index:0;pointer-events:none;
   background-image:
-    linear-gradient(180deg, rgba(250,247,242,.72) 0%, rgba(243,237,227,.52) 50%, rgba(250,247,242,.74) 100%),
+    linear-gradient(180deg, rgba(250,247,242,.42) 0%, rgba(243,237,227,.22) 50%, rgba(250,247,242,.45) 100%),
     url("fotos/fondo-acuarela.jpg.jpeg"),
     url("fotos/acuarela-fiestas.jpg.jpeg");
-  background-position:center top, center 12%, center 78%;
-  background-size:100% 100%, 130% auto, 130% auto;
+  background-position:center top, center 10%, center 72%;
+  background-size:100% 100%, 145% auto, 145% auto;
   background-repeat:no-repeat, repeat-y, repeat-y;
-  filter:blur(12px) saturate(1.15);
-  opacity:.52;
+  filter:blur(6px) saturate(1.28) contrast(1.06);
+  opacity:.92;
   transform:translate3d(var(--acuarela-x, 0px), var(--acuarela-y, 0px), 0);
   will-change:transform;
 }
@@ -715,8 +715,8 @@ document.getElementById('calendario').onclick=()=>{
     const rect=sheet.getBoundingClientRect();
     const vh=window.innerHeight||800;
     const progress=Math.max(0,Math.min(1,(vh-rect.top)/(rect.height+vh)));
-    const shiftX=(progress-.5)*-42;
-    const shiftY=(progress-.5)*-36;
+    const shiftX=(progress-.5)*-84;
+    const shiftY=(progress-.5)*-72;
     sheet.style.setProperty('--acuarela-x',shiftX.toFixed(1)+'px');
     sheet.style.setProperty('--acuarela-y',shiftY.toFixed(1)+'px');
     ticking=false;
@@ -729,4 +729,4 @@ document.getElementById('calendario').onclick=()=>{
 </script>
 </body>
 </html>
-```[cite: 15, 17]
+```[cite: 14]
