@@ -149,10 +149,11 @@ p{margin:0;line-height:1.58;font-size:16px}
 .aviso{font-size:14px;color:#6c5c58}
 
 .hero-frame{
-  position:relative;width:100%;max-width:360px;max-height:440px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;
+  position:relative;width:100%;max-width:360px;min-height:220px;max-height:460px;border-radius:14px;overflow:hidden;
   border:1.5px solid rgba(197,155,67,.55);box-shadow:0 14px 30px rgba(46,38,36,.18);cursor:zoom-in;
+  background:#ece4d7;display:flex;align-items:center;justify-content:center;
 }
-.hero-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.hero-frame img{width:100%;height:auto;max-height:460px;object-fit:contain;object-position:50% 50%;display:block}
 .hero-overlay{
   position:absolute;inset:auto 0 0 0;padding:36px 18px 20px;
   background:linear-gradient(to top, rgba(28,20,22,.78) 0%, rgba(28,20,22,.32) 60%, transparent 100%);
@@ -175,14 +176,14 @@ p{margin:0;line-height:1.58;font-size:16px}
 
 .galeria-wrap{width:100%;display:flex;flex-direction:column;gap:10px}
 .carrusel-viewport{
-  position:relative;width:100%;max-width:360px;max-height:400px;margin:0 auto;aspect-ratio:4/5;border-radius:14px;overflow-x:auto;overflow-y:hidden;
-  scroll-snap-type:x mandatory;scroll-behavior:smooth;display:flex;
+  position:relative;width:100%;max-width:360px;height:360px;margin:0 auto;border-radius:14px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;display:flex;align-items:center;
   border:1.5px solid rgba(197,155,67,.55);box-shadow:0 12px 26px rgba(46,38,36,.16);
   background:#ece4d7;scrollbar-width:none;-webkit-overflow-scrolling:touch;
 }
 .carrusel-viewport::-webkit-scrollbar{display:none}
-.slide-foto{position:relative;flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;cursor:zoom-in}
-.slide-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.slide-foto{position:relative;flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;cursor:zoom-in;display:flex;align-items:center;justify-content:center}
+.slide-foto img{width:100%;height:100%;object-fit:contain;object-position:50% 50%;display:block}
 .slide-caption{
   position:absolute;inset:auto 0 0 0;padding:28px 16px 14px;
   background:linear-gradient(to top, rgba(28,20,22,.72) 0%, transparent 100%);
@@ -205,8 +206,8 @@ p{margin:0;line-height:1.58;font-size:16px}
 }
 .drape-svg{position:absolute;top:0;left:0;width:100%;height:120px;pointer-events:none;opacity:.85}
 .drape-content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
-.lugar-foto{position:relative;width:100%;max-width:380px;max-height:240px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1.5px solid rgba(197,155,67,.55);cursor:zoom-in;box-shadow:0 10px 22px rgba(46,38,36,.15)}
-.lugar-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.lugar-foto{position:relative;width:100%;max-width:380px;height:240px;border-radius:12px;overflow:hidden;border:1.5px solid rgba(197,155,67,.55);cursor:zoom-in;box-shadow:0 10px 22px rgba(46,38,36,.15);background:#ece4d7;display:flex;align-items:center;justify-content:center}
+.lugar-foto img{width:100%;height:100%;object-fit:contain;display:block}
 
 .timeline-list{width:100%;position:relative;display:flex;flex-direction:column;gap:14px;padding-left:24px;text-align:left}
 .timeline-list::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:rgba(197,155,67,.65)}
@@ -253,6 +254,7 @@ input.err{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.2)}
 .hotel a{color:var(--rose);text-decoration:underline}
 
 .vacio img{display:none}
+.vacio{min-height:220px}
 .vacio::after{content:"Tu foto aquí";position:absolute;inset:0;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--sage)}
 
 .lightbox{
@@ -452,8 +454,8 @@ input.err{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.2)}
       <h2>Regalo</h2>
       <p>Vuestra presencia es el mejor regalo. Si además queréis tener un detalle con nosotros, podéis hacerlo en nuestra cuenta.</p>
       <button class="btn" id="verDatos" type="button">Ver datos</button>
-      <div class="hero-frame" style="aspect-ratio:4/3;max-height:260px;margin-top:8px" data-zoom="Gracias por estar · Elena & Raúl">
-        <img src="fotos/foto5jpg.PNG?v=3" alt="Elena y Raúl" style="object-position:50% 50%" onerror="this.parentNode.classList.add('vacio')">
+      <div class="hero-frame" style="margin-top:8px" data-zoom="Gracias por estar · Elena & Raúl">
+        <img src="fotos/foto5jpg.PNG?v=3" alt="Elena y Raúl" onerror="this.parentNode.classList.add('vacio')">
       </div>
       <div class="script-title" style="font-size:44px;margin-top:6px">Os esperamos</div>
       <p class="sub-serif">Elena &amp; Raúl · 04 · 09 · 2027</p>
