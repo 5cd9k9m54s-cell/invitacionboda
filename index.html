@@ -237,7 +237,7 @@ p{margin:0;line-height:1.58;font-size:16px}
 .btn.oro{background:var(--oro);color:#2b1d07;box-shadow:0 6px 16px rgba(142,103,34,.24)}
 
 form{width:100%;display:flex;flex-direction:column;gap:12px;text-align:left}
-label,.lab{font-size:13px;color:#5b4e50;display:flex;flex-direction:column;gap:5px}
+label,.lab{font-size:13.5px;font-weight:700;color:var(--gold-deep);display:flex;flex-direction:column;gap:5px}
 input,textarea{font:400 16px Jost,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
 textarea{min-height:60px;resize:vertical}
 input.err{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.2)}
@@ -250,7 +250,7 @@ input.err{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.2)}
 .seg{display:flex;gap:8px}
 .seg button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--sage);background:#fff;color:#4d6150;font:400 14px Jost,sans-serif;cursor:pointer;transition:.25s}
 .seg button.on{background:var(--sage);color:#fff}
-.hotel{font-size:12.5px;line-height:1.4;color:#6c5c58}
+.hotel{font-size:12.5px;font-weight:400;line-height:1.4;color:#6c5c58}
 .hotel a{color:var(--rose);text-decoration:underline}
 
 .vacio img{display:none}
@@ -435,7 +435,7 @@ input.err{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.2)}
           <label>Nombre y apellidos<input id="nombre" autocomplete="name" placeholder="Ej. Laura García"><small id="errNombre" hidden style="color:#c0392b">Escribe tu nombre y apellidos</small></label>
           <label id="lblAcomp">Acompañantes (nombre y apellidos de cada uno)<textarea id="acomp" placeholder="Si vienes solo, déjalo en blanco"></textarea></label>
           <div id="logistica" hidden>
-            <div class="lab">¿Necesitarás hotel?<small class="hotel">HA Parla · Av. del Leguario, 2, Parla · <a href="https://hahoteles.es/ha-hoteles-parla/" target="_blank" rel="noopener">Ver hotel</a></small><div class="seg" data-k="hotel"><button type="button" data-v="Sí">Sí</button><button type="button" data-v="No">No</button></div></div>
+            <div class="lab">¿Necesitarás hotel? Ponte en contacto con nosotros.<small class="hotel" id="infoHotel" hidden>HA Parla · Av. del Leguario, 2, Parla · <a href="https://hahoteles.es/ha-hoteles-parla/" target="_blank" rel="noopener">Ver hotel</a></small><div class="seg" data-k="hotel"><button type="button" data-v="Sí">Sí</button><button type="button" data-v="No">No</button></div></div>
             <div class="lab" id="lblTrans" hidden style="margin-top:12px">¿Quieres transporte del hotel a la finca y vuelta al hotel al acabar la fiesta?<div class="seg" data-k="transporte"><button type="button" data-v="Sí">Sí</button><button type="button" data-v="No">No</button></div></div>
           </div>
           <label id="lblObs">Alergias u observaciones<textarea id="obs" placeholder="Si no hay ninguna, déjalo en blanco"></textarea></label>
@@ -661,8 +661,11 @@ document.getElementById('logistica').addEventListener('click',e=>{
   const k=b.parentNode.dataset.k, v=b.dataset.v;
   b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
   if(k==='hotel'){
-    hotel=v; document.getElementById('lblTrans').hidden=v!=='Sí';
-    if(v!=='Sí'){transp=null;document.querySelectorAll('#lblTrans .seg button').forEach(x=>x.classList.remove('on'))}
+    hotel=v;
+    const esSi=v==='Sí';
+    document.getElementById('infoHotel').hidden=!esSi;
+    document.getElementById('lblTrans').hidden=!esSi;
+    if(!esSi){transp=null;document.querySelectorAll('#lblTrans .seg button').forEach(x=>x.classList.remove('on'))}
   } else transp=v;
 });
 document.getElementById('rsvp').addEventListener('submit',e=>{
